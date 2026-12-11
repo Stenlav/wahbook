@@ -333,8 +333,8 @@ func TestBuildUniversePages(t *testing.T) {
 	root, wh := read("index.html"), read("40k/index.html")
 
 	for page, wants := range map[string][]string{
-		"root": {`id="heresy"`, "Возвышение Хоруса", `<option value="Dan Abnett">`},
-		"40k":  {`id="dawn-of-fire"`, "Мстящий Сын", `<option value="Marc Collins">Марк Коллинз (1)</option>`, `<option value="Guy Haley">Гай Хейли (6)</option>`, "<title>Warhammer 40,000 — Библиотека Ереси</title>"},
+		"root": {`id="heresy"`, "Возвышение Хоруса", `<option value="Dan Abnett">`, "<title>Ересь Хоруса — Архив Империума</title>"},
+		"40k":  {`id="dawn-of-fire"`, "Мстящий Сын", `<option value="Marc Collins">Марк Коллинз (1)</option>`, `<option value="Guy Haley">Гай Хейли (6)</option>`, "<title>Warhammer 40,000 — Архив Империума</title>"},
 	} {
 		html := map[string]string{"root": root, "40k": wh}[page]
 		for _, want := range wants {

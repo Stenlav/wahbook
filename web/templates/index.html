@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{if .Universe.Main}}Библиотека Ереси Хоруса{{else}}{{.Universe.Title}} — Библиотека Ереси{{end}}</title>
+<title>{{with .Universe.Title}}{{.}} — {{end}}Архив Империума</title>
 <meta name="description" content="{{if .Universe.Main}}Все книги Ереси Хоруса по сериям: основная серия, Осада Терры, примархи, персонажи. С обложками и отметками прочитанного.{{else}}Книги {{.Universe.Title}} по сериям: с обложками, оценками и отметками прочитанного.{{end}}">
 <meta name="theme-color" content="#0e0d0c">
-<link rel="icon" href="{{.BasePath}}static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{.BasePath}}static/favicon.svg?v={{.AssetVer}}" type="image/svg+xml">
 <link rel="stylesheet" href="{{.BasePath}}static/style.css?v={{.AssetVer}}">
 <script>window.WAHBOOK = {base: {{.BasePath}}, api: {{.APIBase}}, books: {{.AllBookIDs}}};</script>
 <script src="{{.BasePath}}static/app.js?v={{.AssetVer}}" defer></script>
@@ -16,8 +16,8 @@
 <header class="top">
   <div class="top-row">
     <a class="brand" href="{{.BasePath}}">
-      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><use href="{{.BasePath}}static/favicon.svg#mark"/></svg>
-      <span>Библиотека Ереси</span>
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><use href="{{.BasePath}}static/favicon.svg?v={{.AssetVer}}#mark"/></svg>
+      <span>Архив Империума</span>
     </a>
     <label class="search">
       <span class="sr">Поиск по названию или автору</span>
