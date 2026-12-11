@@ -79,7 +79,7 @@ type universeLink struct {
 
 type pageData struct {
 	BasePath    string
-	AssetVer    string // fingerprint of style.css and app.js: a changed file is never served from a stale browser or CDN cache
+	AssetVer    string // fingerprint used to invalidate cached styles, scripts and icons
 	APIBase     string
 	Universe    *catalog.Universe
 	Universes   []universeLink // the switcher in the header; empty when there is only one
@@ -245,10 +245,10 @@ func Build(cfg Config) error {
 	return os.WriteFile(filepath.Join(cfg.OutDir, ".nojekyll"), nil, 0o644)
 }
 
-// assetVersion is a short hash of the scripts and styles; it goes into their URLs (?v=…).
+// assetVersion is a short hash of the static files referenced by the templates.
 func assetVersion() (string, error) {
 	h := sha256.New()
-	for _, name := range []string{"static/style.css", "static/app.js"} {
+	for _, name := range []string{"static/style.css", "static/app.js", "static/favicon.svg"} {
 		raw, err := fs.ReadFile(web.FS, name)
 		if err != nil {
 			return "", err
